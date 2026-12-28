@@ -1,1091 +1,550 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sanchari Das | Full-Stack Developer & AI/ML Specialist</title>
-  <meta name="description" content="Portfolio of Sanchari Das - B.Tech CSE (AI & ML) at VIT Chennai. Full-Stack Engineering, AI Agents, LLM Integrations, and Open Source Contributor (GSSoC '26).">
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanchari Das — AI/ML, Data Analytics &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Portfolio of Sanchari Das — B.Tech CSE (AI & ML) student at VIT Chennai, Machine Learning Intern at Enginow, and GSSoC 2026 contributor seeking Summer 2027 internships in AI/ML, Data Analytics, and Software Engineering." />
+  <meta property="og:title" content="Sanchari Das — AI/ML, Data Analytics & Full-Stack Portfolio" />
+  <meta property="og:description" content="Machine Learning pipelines, dynamic C++17 graph engines, predictive analytics dashboards, and full-stack applications." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sancharidas1327.github.io/sanchari_portfolio/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              accent: '#00f0ff',
-              purple: '#a855f7',
-            }
-          }
-        }
+    // Apply saved theme before first paint to prevent flash
+    (function () {
+      const saved = localStorage.getItem("sd-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-    }
+    })();
   </script>
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Custom Cyber Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
 </head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white relative overflow-x-hidden min-h-screen">
+  <!-- Navigation -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Sanchari Das Home">
+        <span class="brand-mark">SD</span>
+        <span class="brand-name">Sanchari Das</span>
+      </a>
 
-  <!-- Dynamic Glowing Mouse Cursor Follower -->
-  <div id="cursor-glow"></div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-  <!-- Fullscreen Interactive Neural Network Canvas -->
-  <canvas id="neural-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
-
-  <!-- Cyber Grid Background Overlay -->
-  <div class="fixed inset-0 pointer-events-none z-0 cyber-grid opacity-20"></div>
-
-  <!-- Navigation Bar -->
-  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-xl bg-slate-950/80 border-b border-slate-800/80" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Brand Logo -->
-        <a href="#hero" class="flex items-center gap-3 group">
-          <div class="relative w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-purple to-brand-accent p-0.5 shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform duration-300">
-            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-tr from-brand-accent to-brand-purple text-lg">
-              SD
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-display font-bold text-xl tracking-tight text-white group-hover:text-brand-accent transition-colors flex items-center gap-1">
-              Sanchari<span class="text-brand-accent">.das</span>
-            </span>
-            <span class="text-[10px] font-code text-slate-400 tracking-wider uppercase">AI/ML • Full-Stack</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center space-x-8 font-medium text-sm text-slate-300">
-          <a href="#about" class="hover:text-brand-accent transition-colors py-1 relative nav-link">About</a>
-          <a href="#skills" class="hover:text-brand-accent transition-colors py-1 relative nav-link">Skills</a>
-          <a href="#experience" class="hover:text-brand-accent transition-colors py-1 relative nav-link">Experience</a>
-          <a href="#projects" class="hover:text-brand-accent transition-colors py-1 relative nav-link">Projects</a>
-          <a href="#education" class="hover:text-brand-accent transition-colors py-1 relative nav-link">Education</a>
-          <a href="#contact" class="hover:text-brand-accent transition-colors py-1 relative nav-link">Contact</a>
-        </nav>
-
-        <!-- CTA Action Buttons -->
-        <div class="hidden md:flex items-center space-x-4">
-          <a href="https://github.com/sancharidas1327" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-brand-500/50 hover:bg-slate-800 transition-all" title="GitHub Profile">
-            <i data-lucide="github" class="w-5 h-5"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/sanchari-das-5b5a10302" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-brand-500/50 hover:bg-slate-800 transition-all" title="LinkedIn Profile">
-            <i data-lucide="linkedin" class="w-5 h-5"></i>
-          </a>
-          <a href="#contact" class="btn-cyber-primary px-5 py-2.5 text-sm flex items-center gap-2">
-            <span>Get In Touch</span>
-            <i data-lucide="zap" class="w-4 h-4 text-brand-accent"></i>
-          </a>
-        </div>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white bg-slate-900 border border-slate-800" aria-label="Toggle Navigation">
-          <i data-lucide="menu" class="w-6 h-6"></i>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-
+        <a href="Sanchari_Das_Resume_2027.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Resume
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-slate-950/95 backdrop-blur-2xl px-6 pt-4 pb-6 space-y-4">
-      <a href="#about" class="block py-2 text-base font-medium text-slate-200 hover:text-brand-accent mobile-nav-link">About</a>
-      <a href="#skills" class="block py-2 text-base font-medium text-slate-200 hover:text-brand-accent mobile-nav-link">Skills</a>
-      <a href="#experience" class="block py-2 text-base font-medium text-slate-200 hover:text-brand-accent mobile-nav-link">Experience</a>
-      <a href="#projects" class="block py-2 text-base font-medium text-slate-200 hover:text-brand-accent mobile-nav-link">Projects</a>
-      <a href="#education" class="block py-2 text-base font-medium text-slate-200 hover:text-brand-accent mobile-nav-link">Education</a>
-      <a href="#contact" class="block py-2 text-base font-medium text-slate-200 hover:text-brand-accent mobile-nav-link">Contact</a>
-      
-      <div class="pt-4 flex items-center justify-between border-t border-slate-800">
-        <div class="flex items-center space-x-3">
-          <a href="https://github.com/sancharidas1327" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
-            <i data-lucide="github" class="w-5 h-5"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/sanchari-das-5b5a10302" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
-            <i data-lucide="linkedin" class="w-5 h-5"></i>
-          </a>
-        </div>
-        <a href="mailto:dassanchari.1327@gmail.com" class="btn-cyber-primary px-4 py-2 text-sm">
-          Send Email
-        </a>
-      </div>
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="Sanchari_Das_Resume_2027.pdf" target="_blank" rel="noopener noreferrer" class="mobile-resume-link">Download Resume (PDF)</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="hero" class="relative pt-36 pb-24 md:pt-44 md:pb-32 min-h-[92vh] flex items-center z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Hero Content -->
-        <div class="lg:col-span-7 space-y-6">
-          
-          <!-- Cyber Pill Badge -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/90 border border-brand-500/40 text-brand-accent text-xs sm:text-sm font-code backdrop-blur-md shadow-lg shadow-brand-500/10">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand-accent animate-ping"></span>
-            <span>ML Intern @ Enginow • Open Source (GSSoC '26)</span>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to Summer 2027 Internships · AI/ML &amp; Data Analytics</span>
           </div>
 
-          <!-- Headline -->
-          <div class="space-y-3">
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tight text-white leading-tight">
-              Building <span class="text-gradient-cyan glow-text-cyan">Intelligent</span> Software
-            </h1>
-            <p class="text-xl sm:text-2xl font-mono text-slate-300 flex items-center gap-2">
-              <span class="text-brand-purple font-bold">&gt;</span> 
-              <span id="typewriter-roles" class="typewriter-text text-brand-accent font-semibold"></span>
-            </p>
-          </div>
+          <h1 class="hero-title">
+            Engineering <span class="accent-text">ML pipelines</span>, dynamic graph systems &amp; full-stack analytics.
+          </h1>
 
-          <!-- Hero Bio Paragraph -->
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
-            B.Tech CSE (AI & ML) student at <strong class="text-white">VIT Chennai</strong>. Specializing in full-stack web applications (React, Node.js, Express, MongoDB/MySQL) integrated with cutting-edge <strong class="text-brand-accent">Machine Learning, LLMs, and Agentic AI Workflows</strong>.
+          <p class="hero-lead">
+            I'm <strong>Sanchari Das</strong>, a third-year B.Tech CSE (AI &amp; ML) student at <strong>VIT Chennai</strong> and <strong>Machine Learning Intern at Enginow</strong>. I build leakage-free predictive models, C++17 algorithmic engines, and interactive data products backed by rigorous evaluation.
           </p>
 
-          <!-- Tech Pills -->
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="tech-pill"><i data-lucide="cpu" class="w-3.5 h-3.5 text-brand-accent"></i> AI Agents</span>
-            <span class="tech-pill"><i data-lucide="code" class="w-3.5 h-3.5 text-brand-purple"></i> React & Node.js</span>
-            <span class="tech-pill"><i data-lucide="brain" class="w-3.5 h-3.5 text-emerald-400"></i> PyTorch & ML</span>
-            <span class="tech-pill"><i data-lucide="database" class="w-3.5 h-3.5 text-amber-400"></i> MongoDB & MySQL</span>
-            <span class="tech-pill"><i data-lucide="git-branch" class="w-3.5 h-3.5 text-pink-400"></i> GSSoC '26 Contributor</span>
-          </div>
-
-          <!-- Hero Action Buttons -->
-          <div class="pt-4 flex flex-wrap items-center gap-4">
-            <a href="#projects" class="btn-cyber-primary px-7 py-3.5 text-base flex items-center gap-3">
-              <span>View Featured Projects</span>
-              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="#contact" class="btn-cyber-outline px-7 py-3.5 text-base flex items-center gap-2">
-              <i data-lucide="mail" class="w-5 h-5 text-brand-accent"></i>
-              <span>Contact Me</span>
+            <a href="Sanchari_Das_Resume_2027.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              View Resume (PDF)
             </a>
-          </div>
-
-          <!-- Key Quick Stats Bar -->
-          <div class="pt-8 grid grid-cols-3 gap-4 border-t border-slate-800/80 max-w-xl">
-            <div>
-              <p class="text-2xl sm:text-3xl font-display font-extrabold text-white">3rd Year</p>
-              <p class="text-xs text-slate-400 font-mono">B.Tech CSE (AI & ML)</p>
-            </div>
-            <div>
-              <p class="text-2xl sm:text-3xl font-display font-extrabold text-brand-accent">5+ Apps</p>
-              <p class="text-xs text-slate-400 font-mono">Full-Stack & AI Projects</p>
-            </div>
-            <div>
-              <p class="text-2xl sm:text-3xl font-display font-extrabold text-brand-purple">GSSoC '26</p>
-              <p class="text-xs text-slate-400 font-mono">AI Agents Track</p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right Hero Interactive Cyber Terminal Widget -->
-        <div class="lg:col-span-5 relative">
-          <div class="cyber-card rounded-3xl p-6 sm:p-7 shadow-2xl relative">
-            
-            <!-- HUD Accent Corners -->
-            <div class="hud-corner hud-tl"></div>
-            <div class="hud-corner hud-tr"></div>
-            <div class="hud-corner hud-bl"></div>
-            <div class="hud-corner hud-br"></div>
-
-            <!-- Terminal Header Bar with Clickable File Tabs -->
-            <div class="flex items-center justify-between pb-4 border-b border-slate-800/80">
-              <div class="flex items-center space-x-2">
-                <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-                <span class="w-3 h-3 rounded-full bg-green-500"></span>
-              </div>
-
-              <!-- Interactive Code Tabs -->
-              <div class="flex items-center space-x-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-mono">
-                <button data-term="overview" class="term-tab px-3 py-1 rounded-lg bg-slate-800 text-brand-400 font-medium">overview.py</button>
-                <button data-term="ai" class="term-tab px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium">ai_agent.js</button>
-                <button data-term="stack" class="term-tab px-3 py-1 rounded-lg text-slate-400 hover:text-white font-medium">stack.json</button>
-              </div>
-            </div>
-
-            <!-- Terminal Code Content Windows -->
-            <div class="pt-6 font-code text-xs sm:text-sm leading-relaxed space-y-3 min-h-[300px]">
-              
-              <!-- Code Tab 1: overview.py -->
-              <div id="code-overview" class="term-code space-y-2">
-                <p class="text-slate-500"># Sanchari Das - Engineer Profile</p>
-                <p><span class="text-brand-purple">class</span> <span class="text-brand-accent">SoftwareEngineer</span>:</p>
-                <div class="pl-4 space-y-1">
-                  <p><span class="text-brand-400">name</span> = <span class="text-emerald-400">"Sanchari Das"</span></p>
-                  <p><span class="text-brand-400">degree</span> = <span class="text-emerald-400">"B.Tech CSE (AI & ML)"</span></p>
-                  <p><span class="text-brand-400">institution</span> = <span class="text-emerald-400">"VIT Chennai (2024-2028)"</span></p>
-                  <p><span class="text-brand-400">status</span> = <span class="text-emerald-400 font-semibold">"ML Intern @ Enginow"</span></p>
-                  <p><span class="text-brand-400">open_source</span> = <span class="text-emerald-400">"GSSoC 2026 Contributor"</span></p>
-                  <p><span class="text-brand-400">location</span> = <span class="text-emerald-400">"Chennai / Lucknow, India"</span></p>
-                </div>
-                <p class="text-slate-500 pt-2"># Passionate about building products that solve real problems.</p>
-              </div>
-
-              <!-- Code Tab 2: ai_agent.js -->
-              <div id="code-ai" class="term-code space-y-2 hidden">
-                <p class="text-slate-500">// AI & Agentic Workflow Architecture</p>
-                <p><span class="text-brand-purple">import</span> { LLMAgent, VectorDB } <span class="text-brand-purple">from</span> <span class="text-emerald-400">'@ai/core'</span>;</p>
-                <br>
-                <p><span class="text-brand-purple">const</span> agent = <span class="text-brand-purple">new</span> <span class="text-brand-accent">LLMAgent</span>({</p>
-                <div class="pl-4 space-y-1">
-                  <p><span class="text-brand-400">track</span>: <span class="text-emerald-400">"GirlScript GSSoC '26 AI Agents"</span>,</p>
-                  <p><span class="text-brand-400">models</span>: [<span class="text-emerald-400">"LLMs"</span>, <span class="text-emerald-400">"Prompt Engineering"</span>, <span class="text-emerald-400">"QNN"</span>],</p>
-                  <p><span class="text-brand-400">features</span>: [<span class="text-emerald-400 font-semibold">"Summarization"</span>, <span class="text-emerald-400">"Quiz Gen"</span>, <span class="text-emerald-400">"RAG"</span>]</p>
-                </div>
-                <p>});</p>
-              </div>
-
-              <!-- Code Tab 3: stack.json -->
-              <div id="code-stack" class="term-code space-y-1 hidden">
-                <p class="text-slate-500">// Complete Technical Stack</p>
-                <p class="text-amber-400">{</p>
-                <div class="pl-4 text-xs space-y-1">
-                  <p><span class="text-brand-accent">"frontend":</span> ["React.js", "Tailwind CSS", "JavaScript ES6+"],</p>
-                  <p><span class="text-brand-accent">"backend":</span> ["Node.js", "Express.js", "REST APIs", "JWT"],</p>
-                  <p><span class="text-brand-accent">"databases":</span> ["MongoDB Atlas", "MySQL", "PostgreSQL"],</p>
-                  <p><span class="text-brand-accent">"languages":</span> ["Python", "Java", "C/C++", "SQL"],</p>
-                  <p><span class="text-brand-accent">"deployment":</span> ["Vercel", "Render", "Git/GitHub"]</p>
-                </div>
-                <p class="text-amber-400">}</p>
-              </div>
-
-            </div>
-
-            <!-- Terminal Footer Status Bar -->
-            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Active Environment
-              </span>
-              <span class="text-brand-accent">UTF-8 • Python 3.11</span>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- About Me Section -->
-  <section id="about" class="py-24 relative z-10 border-t border-slate-800/60 bg-slate-950/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-        <h2 class="text-xs font-code uppercase tracking-widest text-brand-accent">Background & Engineering Passion</h2>
-        <p class="text-3xl sm:text-5xl font-display font-extrabold text-white">About Sanchari Das</p>
-        <div class="w-20 h-1 bg-gradient-to-r from-brand-accent via-brand-500 to-brand-purple mx-auto rounded-full"></div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Story Column -->
-        <div class="lg:col-span-7 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
-          <p>
-            I’m a <strong class="text-white font-semibold">B.Tech Computer Science (AI & ML) student at VIT Chennai</strong>, passionate about building technology that solves real-world problems. My interests lie right at the intersection of Machine Learning, Artificial Intelligence, and Software Engineering.
-          </p>
-          <p>
-            I enjoy taking an idea from concept to implementation—whether that means building a full-stack application with <strong class="text-brand-400">React and Node.js</strong>, experimenting with ML models, or exploring emerging frontiers like <strong class="text-brand-accent font-semibold">Generative AI, LLMs, and Agentic AI Workflows</strong>.
-          </p>
-          <p>
-            Currently, I’m working as a <strong class="text-white font-semibold">Machine Learning Intern at Enginow</strong>, gaining hands-on experience in data preprocessing, model implementation, testing, evaluation, and practical ML workflows. I was also selected as an <strong class="text-white font-semibold">Open Source Contributor in GirlScript Summer of Code (GSSoC 2026)</strong> under the AI Agents track.
-          </p>
-
-          <!-- Core Pillars Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-            <div class="cyber-card p-4 rounded-2xl border border-slate-800">
-              <div class="p-2.5 rounded-xl bg-brand-500/10 text-brand-400 w-fit mb-3">
-                <i data-lucide="layers" class="w-5 h-5"></i>
-              </div>
-              <h4 class="font-bold text-white text-sm">Full-Stack Dev</h4>
-              <p class="text-xs text-slate-400 mt-1">React, Node, Express, MongoDB, MySQL, REST APIs</p>
-            </div>
-
-            <div class="cyber-card p-4 rounded-2xl border border-slate-800">
-              <div class="p-2.5 rounded-xl bg-brand-purple/10 text-brand-purple w-fit mb-3">
-                <i data-lucide="bot" class="w-5 h-5"></i>
-              </div>
-              <h4 class="font-bold text-white text-sm">AI Agents & LLMs</h4>
-              <p class="text-xs text-slate-400 mt-1">Prompting, Generative AI, GSSoC '26 AI Track</p>
-            </div>
-
-            <div class="cyber-card p-4 rounded-2xl border border-slate-800">
-              <div class="p-2.5 rounded-xl bg-brand-accent/10 text-brand-accent w-fit mb-3">
-                <i data-lucide="atom" class="w-5 h-5"></i>
-              </div>
-              <h4 class="font-bold text-white text-sm">Quantum & ML</h4>
-              <p class="text-xs text-slate-400 mt-1">Python ML workflows, Quantum Neural Networks</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Snapshot Info Box -->
-        <div class="lg:col-span-5">
-          <div class="cyber-card rounded-3xl p-6 sm:p-8 space-y-6">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-              <h3 class="text-xl font-display font-bold text-white">Snapshot Overview</h3>
-              <i data-lucide="fingerprint" class="w-6 h-6 text-brand-accent"></i>
-            </div>
-
-            <div class="space-y-4 text-sm font-mono">
-              <div class="flex justify-between py-2 border-b border-slate-800/60">
-                <span class="text-slate-400">Current Role</span>
-                <span class="text-brand-accent font-semibold">ML Intern @ Enginow</span>
-              </div>
-              <div class="flex justify-between py-2 border-b border-slate-800/60">
-                <span class="text-slate-400">University</span>
-                <span class="text-slate-200">VIT Chennai (2024-28)</span>
-              </div>
-              <div class="flex justify-between py-2 border-b border-slate-800/60">
-                <span class="text-slate-400">Open Source</span>
-                <span class="text-brand-purple font-semibold">GSSoC '26 (AI Track)</span>
-              </div>
-              <div class="flex justify-between py-2 border-b border-slate-800/60">
-                <span class="text-slate-400">Leadership</span>
-                <span class="text-slate-200">Joint Secretary @ NEXUS</span>
-              </div>
-              <div class="flex justify-between py-2 border-b border-slate-800/60">
-                <span class="text-slate-400">Email</span>
-                <a href="mailto:dassanchari.1327@gmail.com" class="text-brand-accent hover:underline">dassanchari.1327@gmail.com</a>
-              </div>
-            </div>
-
-            <div class="pt-2">
-              <a href="#contact" class="btn-cyber-primary w-full py-3 text-center text-sm block">
-                Connect for Collaborations
+            <div class="social-row">
+              <a href="https://github.com/sancharidas1327" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/sanchari-das-5b5a10302" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
               </a>
             </div>
           </div>
         </div>
 
+        <!-- Right-side Verified Engineering Telemetry Card -->
+        <aside class="telemetry-card" aria-label="Key Engineering Benchmarks">
+          <div class="telemetry-header">
+            <span class="mono-label">VERIFIED BENCHMARKS &amp; PROFILE</span>
+            <span class="status-chip">VIT Chennai · '28</span>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-tile">
+              <div class="metric-value">4.3x–19x</div>
+              <div class="metric-label">PathForge C++17 Speedup</div>
+              <div class="metric-sub">362/362 exact Dijkstra oracle checks</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-value">0.9907</div>
+              <div class="metric-label">Credit Risk ROC-AUC</div>
+              <div class="metric-sub">95.05% acc · 20K applicant records</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-value">79.4%</div>
+              <div class="metric-label">Telco Churn Recall</div>
+              <div class="metric-sub">0.8413 ROC-AUC · 7,043 accounts</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-value">ML Intern</div>
+              <div class="metric-label">Enginow · GSSoC '26</div>
+              <div class="metric-sub">AI Agents &amp; Predictive Modeling</div>
+            </div>
+          </div>
+
+          <div class="telemetry-footer">
+            <div class="code-line">
+              <span class="code-key">focus</span>
+              <span class="code-val">["AI/ML", "Data Analytics", "Algorithms", "Full-Stack"]</span>
+            </div>
+            <div class="code-line">
+              <span class="code-key">location</span>
+              <span class="code-val">"Chennai, India · Open to Remote &amp; On-Site"</span>
+            </div>
+          </div>
+        </aside>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills & Toolkit Section -->
-  <section id="skills" class="py-24 relative z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-        <h2 class="text-xs font-code uppercase tracking-widest text-brand-accent">Technical Stack</h2>
-        <p class="text-3xl sm:text-5xl font-display font-extrabold text-white">Skills & Toolkit</p>
-        <div class="w-20 h-1 bg-gradient-to-r from-brand-accent via-brand-500 to-brand-purple mx-auto rounded-full"></div>
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">SELECTED WORK</span>
+            <h2 class="section-title">Featured Engineering &amp; Analytics Projects</h2>
+            <p class="section-subtitle">
+              Production-minded systems with verified test suites, leakage-free evaluation pipelines, and interactive dashboards. Click any project to inspect benchmarks &amp; architecture.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All (6)</button>
+            <button class="filter-btn" type="button" data-filter="ml" role="tab" aria-selected="false">AI / ML &amp; Data</button>
+            <button class="filter-btn" type="button" data-filter="systems" role="tab" aria-selected="false">Algorithms &amp; Systems</button>
+            <button class="filter-btn" type="button" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Cards populated cleanly from script.js so modal data and card data never drift -->
+        </div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <!-- Category 1: Frontend -->
-        <div class="cyber-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center gap-3">
-            <div class="p-3 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
-              <i data-lucide="layout-grid" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-display font-bold text-white">Frontend Web Dev</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill">React.js</span>
-            <span class="tech-pill">JavaScript (ES6+)</span>
-            <span class="tech-pill">HTML5 & CSS3</span>
-            <span class="tech-pill">Tailwind CSS</span>
-            <span class="tech-pill">Responsive Design</span>
-            <span class="tech-pill">UI Component Architecture</span>
+    <!-- Experience & Leadership Section -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">TRACK RECORD</span>
+            <h2 class="section-title">Experience &amp; Leadership</h2>
+            <p class="section-subtitle">
+              Hands-on industry ML internship, open-source AI engineering, and campus technical leadership.
+            </p>
           </div>
         </div>
 
-        <!-- Category 2: Backend -->
-        <div class="cyber-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center gap-3">
-            <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <i data-lucide="server" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-display font-bold text-white">Backend & REST APIs</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill">Node.js</span>
-            <span class="tech-pill">Express.js</span>
-            <span class="tech-pill">RESTful API Design</span>
-            <span class="tech-pill">JWT Authentication</span>
-            <span class="tech-pill">Role-Based Access Control</span>
-            <span class="tech-pill">CRUD Workflows</span>
-          </div>
-        </div>
-
-        <!-- Category 3: AI / ML -->
-        <div class="cyber-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center gap-3">
-            <div class="p-3 rounded-xl bg-brand-purple/10 text-brand-purple border border-brand-purple/20">
-              <i data-lucide="sparkles" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-display font-bold text-white">AI / ML & Agents</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill border-brand-purple/50 text-brand-purple font-semibold">Generative AI</span>
-            <span class="tech-pill">LLMs Concepts</span>
-            <span class="tech-pill">Prompt Engineering</span>
-            <span class="tech-pill border-brand-accent/50 text-brand-accent font-semibold">AI Agents Workflows</span>
-            <span class="tech-pill">Quantum Neural Networks</span>
-            <span class="tech-pill">ML Fundamentals</span>
-          </div>
-        </div>
-
-        <!-- Category 4: Databases -->
-        <div class="cyber-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center gap-3">
-            <div class="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-              <i data-lucide="database" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-display font-bold text-white">Databases & Storage</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill">MongoDB</span>
-            <span class="tech-pill">MongoDB Atlas</span>
-            <span class="tech-pill">MySQL</span>
-            <span class="tech-pill">PostgreSQL</span>
-            <span class="tech-pill">NoSQL & Relational DBs</span>
-          </div>
-        </div>
-
-        <!-- Category 5: Languages -->
-        <div class="cyber-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center gap-3">
-            <div class="p-3 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-              <i data-lucide="terminal" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-display font-bold text-white">Programming Languages</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill text-white font-semibold">Python</span>
-            <span class="tech-pill text-white font-semibold">JavaScript</span>
-            <span class="tech-pill">Java</span>
-            <span class="tech-pill">C / C++</span>
-            <span class="tech-pill">SQL</span>
-          </div>
-        </div>
-
-        <!-- Category 6: DevOps & Design -->
-        <div class="cyber-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center gap-3">
-            <div class="p-3 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-              <i data-lucide="wrench" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-display font-bold text-white">DevOps, Tools & Design</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill">Git & GitHub</span>
-            <span class="tech-pill">Vercel & Render</span>
-            <span class="tech-pill">Postman</span>
-            <span class="tech-pill">VS Code</span>
-            <span class="tech-pill">Graphic Design</span>
-            <span class="tech-pill">UI/UX Collaboration</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience & Leadership Section -->
-  <section id="experience" class="py-24 relative z-10 border-t border-slate-800/60 bg-slate-950/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-        <h2 class="text-xs font-code uppercase tracking-widest text-brand-accent">Track Record</h2>
-        <p class="text-3xl sm:text-5xl font-display font-extrabold text-white">Experience & Leadership</p>
-        <div class="w-20 h-1 bg-gradient-to-r from-brand-accent via-brand-500 to-brand-purple mx-auto rounded-full"></div>
-      </div>
-
-      <div class="max-w-4xl mx-auto space-y-8 relative before:absolute before:inset-0 before:left-4 sm:before:left-1/2 before:-translate-x-px before:w-0.5 before:bg-slate-800">
-        
-        <!-- Enginow -->
-        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/40 border-4 border-slate-950 shrink-0 z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-            <i data-lucide="briefcase" class="w-4 h-4"></i>
-          </div>
-          <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] cyber-card p-6 rounded-2xl">
-            <div class="flex items-center justify-between gap-2 mb-1 font-mono text-xs">
-              <span class="text-brand-accent uppercase">Aug 2026 – Present</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Current Role</span>
-            </div>
-            <h3 class="text-xl font-display font-bold text-white">Machine Learning Intern</h3>
-            <p class="text-sm font-medium text-slate-300 mb-3">Enginow</p>
-            <ul class="text-sm text-slate-400 space-y-2 list-disc list-inside">
-              <li>Hands-on data preprocessing, feature engineering, testing, and ML model implementation.</li>
-              <li>Evaluating and tuning predictive machine learning models for practical applications.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- NEXUS VIT Joint Secretary -->
-        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-purple text-white shadow-lg shadow-brand-purple/40 border-4 border-slate-950 shrink-0 z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-            <i data-lucide="users" class="w-4 h-4"></i>
-          </div>
-          <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] cyber-card p-6 rounded-2xl">
-            <div class="flex items-center justify-between gap-2 mb-1 font-mono text-xs">
-              <span class="text-slate-400 uppercase">2026 – Present</span>
-              <span class="px-2 py-0.5 rounded bg-brand-purple/10 text-brand-purple border border-brand-purple/20">Leadership</span>
-            </div>
-            <h3 class="text-xl font-display font-bold text-white">Joint Secretary</h3>
-            <p class="text-sm font-medium text-slate-300 mb-3">NEXUS VIT — VIT Chennai</p>
-            <ul class="text-sm text-slate-400 space-y-2 list-disc list-inside">
-              <li>Lead cross-functional coordination across club initiatives, overseeing technical and creative events.</li>
-              <li>Collaborate with core leadership to manage club operations, student engagement, and CS initiatives.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- GSSoC 2026 -->
-        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-accent text-slate-950 font-bold shadow-lg shadow-brand-accent/40 border-4 border-slate-950 shrink-0 z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-            <i data-lucide="git-pull-request" class="w-4 h-4"></i>
-          </div>
-          <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] cyber-card p-6 rounded-2xl">
-            <div class="flex items-center justify-between gap-2 mb-1 font-mono text-xs">
-              <span class="text-slate-400 uppercase">May 2026 – Present</span>
-              <span class="px-2 py-0.5 rounded bg-brand-accent/10 text-brand-accent border border-brand-accent/20">Open Source</span>
-            </div>
-            <h3 class="text-xl font-display font-bold text-white">Open Source Contributor (AI Agents Track)</h3>
-            <p class="text-sm font-medium text-slate-300 mb-3">GirlScript Summer of Code (GSSoC 2026)</p>
-            <ul class="text-sm text-slate-400 space-y-2 list-disc list-inside">
-              <li>Active contributor to open-source projects under Open Source + AI/Agents track.</li>
-              <li>Exploring agentic AI workflows, Git version control best practices, code reviews, and documentation.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- NEXUS Design Team -->
-        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 text-slate-300 shadow-lg border-4 border-slate-950 shrink-0 z-10 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-            <i data-lucide="palette" class="w-4 h-4"></i>
-          </div>
-          <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] cyber-card p-6 rounded-2xl">
-            <div class="flex items-center justify-between gap-2 mb-1 font-mono text-xs">
-              <span class="text-slate-400 uppercase">Apr 2025 – 2026</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400">Design</span>
-            </div>
-            <h3 class="text-xl font-display font-bold text-white">Design Team Member</h3>
-            <p class="text-sm font-medium text-slate-300 mb-3">NEXUS VIT — VIT Chennai</p>
-            <ul class="text-sm text-slate-400 space-y-2 list-disc list-inside">
-              <li>Created visual assets including logos, posters, and graphics for club events under tight deadlines.</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Showcase Section -->
-  <section id="projects" class="py-24 relative z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
-        <h2 class="text-xs font-code uppercase tracking-widest text-brand-accent">Portfolio Work</h2>
-        <p class="text-3xl sm:text-5xl font-display font-extrabold text-white">Featured Projects</p>
-        <div class="w-20 h-1 bg-gradient-to-r from-brand-accent via-brand-500 to-brand-purple mx-auto rounded-full"></div>
-      </div>
-
-      <!-- Cyber Filter Tabs -->
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-12" id="project-filter-tabs">
-        <button data-filter="all" class="cyber-tab active">All Work</button>
-        <button data-filter="fullstack" class="cyber-tab">Full-Stack</button>
-        <button data-filter="aiml" class="cyber-tab">AI & ML</button>
-        <button data-filter="frontend" class="cyber-tab">Frontend UI</button>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-        
-        <!-- Project 1: Notezy -->
-        <div class="project-card-wrapper fullstack aiml">
-          <div class="cyber-card rounded-3xl p-6 h-full flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 text-xs rounded-full bg-brand-500/15 text-brand-accent border border-brand-500/30 font-code font-semibold">Full-Stack & AI</span>
-                <span class="text-xs text-slate-500 font-mono">React • Node • MongoDB</span>
-              </div>
-              <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-accent transition-colors">
-                Notezy — AI-Ready Notes Platform
-              </h3>
-              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                Full-stack student notes sharing platform featuring JWT authentication, RESTful APIs, gamified credit system, role-based access control, and an upcoming roadmap for AI note summarization & quiz generation.
-              </p>
-            </div>
-
-            <div class="space-y-4 pt-6 mt-6 border-t border-slate-800">
-              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">React.js</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Node.js</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Express</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">MongoDB</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-brand-purple">LLM Roadmap</span>
-              </div>
-              
-              <div class="flex items-center justify-between">
-                <a href="https://github.com/sancharidas1327" target="_blank" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 font-mono">
-                  <i data-lucide="github" class="w-4 h-4"></i> Repository
-                </a>
-                <button data-project="notezy" class="inspect-btn text-xs px-3 py-1.5 rounded-lg bg-brand-500/10 text-brand-accent border border-brand-500/30 hover:bg-brand-500/20 font-semibold flex items-center gap-1">
-                  <span>Inspect Specs</span>
-                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: Healthcare -->
-        <div class="project-card-wrapper fullstack">
-          <div class="cyber-card rounded-3xl p-6 h-full flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 text-xs rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30 font-code font-semibold">Full-Stack Portal</span>
-                <span class="text-xs text-slate-500 font-mono">React • Node • Express</span>
-              </div>
-              <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-accent transition-colors">
-                Healthcare Patient Management
-              </h3>
-              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                Comprehensive patient management system with registration, clinical notes, patient views, doctor/admin analytics dashboards, and middleware role-based access control.
-              </p>
-            </div>
-
-            <div class="space-y-4 pt-6 mt-6 border-t border-slate-800">
-              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">React.js</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Node.js</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Express</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">MongoDB</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">JWT</span>
-              </div>
-              
-              <div class="flex items-center justify-between">
-                <a href="https://github.com/sancharidas1327" target="_blank" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 font-mono">
-                  <i data-lucide="github" class="w-4 h-4"></i> Repository
-                </a>
-                <button data-project="healthcare" class="inspect-btn text-xs px-3 py-1.5 rounded-lg bg-brand-500/10 text-brand-accent border border-brand-500/30 hover:bg-brand-500/20 font-semibold flex items-center gap-1">
-                  <span>Inspect Specs</span>
-                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: Quantum Neural Network -->
-        <div class="project-card-wrapper aiml">
-          <div class="cyber-card rounded-3xl p-6 h-full flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 text-xs rounded-full bg-brand-purple/15 text-brand-purple border border-brand-purple/30 font-code font-semibold">AI / ML & Physics</span>
-                <span class="text-xs text-slate-500 font-mono">Python • Quantum AI</span>
-              </div>
-              <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-accent transition-colors">
-                Quantum Neural Network — Bandgap
-              </h3>
-              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                Python-based quantum neural network designed for semiconductor material bandgap estimation, combining artificial intelligence with computational physics simulations.
-              </p>
-            </div>
-
-            <div class="space-y-4 pt-6 mt-6 border-t border-slate-800">
-              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Python</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Machine Learning</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-brand-accent">Quantum AI</span>
-              </div>
-              
-              <div class="flex items-center justify-between">
-                <a href="https://github.com/sancharidas1327" target="_blank" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 font-mono">
-                  <i data-lucide="github" class="w-4 h-4"></i> Repository
-                </a>
-                <button data-project="qnn" class="inspect-btn text-xs px-3 py-1.5 rounded-lg bg-brand-500/10 text-brand-accent border border-brand-500/30 hover:bg-brand-500/20 font-semibold flex items-center gap-1">
-                  <span>Inspect Specs</span>
-                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4: Course Registration -->
-        <div class="project-card-wrapper fullstack">
-          <div class="cyber-card rounded-3xl p-6 h-full flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 text-xs rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 font-code font-semibold">Web DBMS System</span>
-                <span class="text-xs text-slate-500 font-mono">Node • MySQL • HTML</span>
-              </div>
-              <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-accent transition-colors">
-                Student Course Registration System
-              </h3>
-              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                Full-stack academic management system allowing students to browse courses, register, and handle academic/fee records with Node.js server logic and MySQL relational database.
-              </p>
-            </div>
-
-            <div class="space-y-4 pt-6 mt-6 border-t border-slate-800">
-              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">HTML5</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">JavaScript</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Node.js</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">MySQL</span>
-              </div>
-              
-              <div class="flex items-center justify-between">
-                <a href="https://github.com/sancharidas1327" target="_blank" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 font-mono">
-                  <i data-lucide="github" class="w-4 h-4"></i> Repository
-                </a>
-                <button data-project="coursereg" class="inspect-btn text-xs px-3 py-1.5 rounded-lg bg-brand-500/10 text-brand-accent border border-brand-500/30 hover:bg-brand-500/20 font-semibold flex items-center gap-1">
-                  <span>Inspect Specs</span>
-                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5: Netflix Clone -->
-        <div class="project-card-wrapper frontend">
-          <div class="cyber-card rounded-3xl p-6 h-full flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 text-xs rounded-full bg-red-500/15 text-red-400 border border-red-500/30 font-code font-semibold">Frontend UI</span>
-                <span class="text-xs text-slate-500 font-mono">HTML5 • CSS3</span>
-              </div>
-              <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-accent transition-colors">
-                Netflix Landing Page Clone
-              </h3>
-              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
-                Pixel-perfect, fully responsive web design clone of Netflix's landing page demonstrating advanced CSS Grid/Flexbox layouts and semantic HTML markup.
-              </p>
-            </div>
-
-            <div class="space-y-4 pt-6 mt-6 border-t border-slate-800">
-              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">HTML5</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">CSS3</span>
-                <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Responsive UI</span>
-              </div>
-              
-              <div class="flex items-center justify-between">
-                <a href="https://github.com/sancharidas1327" target="_blank" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 font-mono">
-                  <i data-lucide="github" class="w-4 h-4"></i> Repository
-                </a>
-                <button data-project="netflix" class="inspect-btn text-xs px-3 py-1.5 rounded-lg bg-brand-500/10 text-brand-accent border border-brand-500/30 hover:bg-brand-500/20 font-semibold flex items-center gap-1">
-                  <span>Inspect Specs</span>
-                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Education & Credentials Section -->
-  <section id="education" class="py-24 relative z-10 border-t border-slate-800/60 bg-slate-950/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-        <h2 class="text-xs font-code uppercase tracking-widest text-brand-accent">Academic Credentials</h2>
-        <p class="text-3xl sm:text-5xl font-display font-extrabold text-white">Education & Certifications</p>
-        <div class="w-20 h-1 bg-gradient-to-r from-brand-accent via-brand-500 to-brand-purple mx-auto rounded-full"></div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        
-        <!-- Education List -->
-        <div class="space-y-6">
-          <h3 class="text-2xl font-display font-bold text-white flex items-center gap-3">
-            <i data-lucide="graduation-cap" class="w-7 h-7 text-brand-accent"></i> Academic Degrees
-          </h3>
-
-          <div class="space-y-6">
-            <div class="cyber-card rounded-2xl p-6 space-y-3">
-              <div class="flex items-start justify-between">
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-marker active" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
                 <div>
-                  <h4 class="text-xl font-bold text-white">Vellore Institute of Technology (VIT Chennai)</h4>
-                  <p class="text-brand-accent text-sm font-semibold mt-0.5">B.Tech in Computer Science & Engineering (AI & Machine Learning)</p>
+                  <span class="role-badge primary">Internship</span>
+                  <h3>Machine Learning Intern</h3>
+                  <p class="org-name">Enginow</p>
                 </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono bg-brand-500/10 text-brand-accent border border-brand-500/20">2024 – 2028</span>
+                <span class="date-pill">Aug 2026 – Present</span>
               </div>
-              <p class="text-xs text-slate-400 font-mono">Currently in 3rd Year • Specialization in AI & ML</p>
-              <div class="pt-2 text-xs text-slate-300 leading-relaxed">
-                <strong>Relevant Coursework:</strong> Data Structures & Algorithms, DBMS, Artificial Intelligence, Machine Learning, Full-Stack Web Development, Software Engineering.
-              </div>
+              <ul class="bullet-list">
+                <li>Execute data preprocessing, exploratory analysis, and feature engineering to prepare structured datasets for predictive machine learning workflows.</li>
+                <li>Implement, test, evaluate, and tune supervised ML models in Python (Scikit-learn, Pandas, NumPy) for practical analytics applications.</li>
+              </ul>
             </div>
+          </article>
 
-            <div class="cyber-card rounded-2xl p-6 space-y-3">
-              <div class="flex items-start justify-between">
+          <article class="timeline-item">
+            <div class="timeline-marker active" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
                 <div>
-                  <h4 class="text-lg font-bold text-white">Daksh Gurukul, IIT Guwahati (NSDC) / Masai</h4>
-                  <p class="text-brand-purple text-sm font-semibold mt-0.5">Credit-Linked Program in Computer Science</p>
+                  <span class="role-badge teal">Open Source</span>
+                  <h3>Open Source Contributor — AI Agents Track</h3>
+                  <p class="org-name">GirlScript Summer of Code (GSSoC 2026)</p>
                 </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-900 text-slate-400">2024 – 2026</span>
+                <span class="date-pill">May 2026 – Present</span>
               </div>
-              <p class="text-xs text-slate-400">Hands-on micro-credit program in computer science fundamentals and modern web stack development.</p>
+              <ul class="bullet-list">
+                <li>Contribute to open-source AI Agents repositories, developing and testing agentic AI workflows.</li>
+                <li>Collaborate with project maintainers via GitHub pull requests, issue triage, and peer code reviews following Git best practices.</li>
+              </ul>
             </div>
+          </article>
 
-            <div class="cyber-card rounded-2xl p-6 space-y-3">
-              <div class="flex items-start justify-between">
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
                 <div>
-                  <h4 class="text-lg font-bold text-white">Loyola International School</h4>
-                  <p class="text-slate-300 text-sm font-semibold">Senior Secondary Education</p>
+                  <span class="role-badge neutral">Leadership</span>
+                  <h3>Joint Secretary</h3>
+                  <p class="org-name">NEXUS VIT — Vellore Institute of Technology, Chennai</p>
                 </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-900 text-slate-400">May 2024</span>
+                <span class="date-pill">2026 – Present</span>
               </div>
+              <ul class="bullet-list">
+                <li>Coordinate cross-functional student teams to plan and execute technical workshops, CS initiatives, and campus events.</li>
+                <li>Manage club operations, technical communications, and member engagement alongside the core leadership team.</li>
+              </ul>
             </div>
-          </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="role-badge neutral">Design</span>
+                  <h3>Design Team Member</h3>
+                  <p class="org-name">NEXUS VIT — Vellore Institute of Technology, Chennai</p>
+                </div>
+                <span class="date-pill">Apr 2025 – 2026</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Designed logos, posters, and promotional graphics for campus technical events under tight deadlines.</li>
+              </ul>
+            </div>
+          </article>
         </div>
-
-        <!-- Certifications List -->
-        <div class="space-y-6">
-          <h3 class="text-2xl font-display font-bold text-white flex items-center gap-3">
-            <i data-lucide="award" class="w-7 h-7 text-brand-purple"></i> Verified Credentials
-          </h3>
-
-          <div class="space-y-4">
-            <div class="cyber-card rounded-2xl p-5 flex items-start gap-4">
-              <div class="p-3 rounded-xl bg-brand-purple/10 text-brand-purple shrink-0 border border-brand-purple/20">
-                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-white text-base">GirlScript Summer of Code (GSSoC 2026)</h4>
-                <p class="text-xs font-mono text-brand-accent">Open Source Contributor • AI Agents Track</p>
-                <p class="text-xs text-slate-400 mt-1">Participating in AI Agents track and agentic workflows.</p>
-              </div>
-            </div>
-
-            <div class="cyber-card rounded-2xl p-5 flex items-start gap-4">
-              <div class="p-3 rounded-xl bg-blue-500/10 text-blue-400 shrink-0 border border-blue-500/20">
-                <i data-lucide="sparkles" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-white text-base">Introduction to Prompt Engineering for Generative AI</h4>
-                <p class="text-xs font-mono text-blue-400">LinkedIn Learning • June 2025</p>
-                <p class="text-xs text-slate-400 mt-1">Prompt structuring, LLM context strategies, and GenAI workflows.</p>
-              </div>
-            </div>
-
-            <div class="cyber-card rounded-2xl p-5 flex items-start gap-4">
-              <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0 border border-emerald-500/20">
-                <i data-lucide="shield-check" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-white text-base">Cyber Job Simulation</h4>
-                <p class="text-xs font-mono text-emerald-400">Deloitte Australia via Forage • June 2025</p>
-                <p class="text-xs text-slate-400 mt-1">Practical simulation in cybersecurity assessment and risk mitigation.</p>
-              </div>
-            </div>
-
-            <div class="cyber-card rounded-2xl p-5 flex items-start gap-4">
-              <div class="p-3 rounded-xl bg-amber-500/10 text-amber-400 shrink-0 border border-amber-500/20">
-                <i data-lucide="code-2" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-white text-base">Software Engineering Job Simulation</h4>
-                <p class="text-xs font-mono text-amber-400">Electronic Arts (EA) via Forage • June 2025</p>
-                <p class="text-xs text-slate-400 mt-1">Software architecture, feature implementation, and code optimization.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Interactive Contact Section -->
-  <section id="contact" class="py-24 relative z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-        <h2 class="text-xs font-code uppercase tracking-widest text-brand-accent">Get In Touch</h2>
-        <p class="text-3xl sm:text-5xl font-display font-extrabold text-white">Let's Connect</p>
-        <p class="text-slate-400 text-sm sm:text-base">Whether you have an internship opportunity, a project collaboration, or just want to chat—my inbox is always open!</p>
-        <div class="w-20 h-1 bg-gradient-to-r from-brand-accent via-brand-500 to-brand-purple mx-auto rounded-full"></div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-w-5xl mx-auto">
-        
-        <!-- Left Direct Contact Buttons -->
-        <div class="lg:col-span-5 space-y-6">
-          
-          <div class="cyber-card rounded-2xl p-6 flex items-center justify-between group">
-            <div class="flex items-center gap-4">
-              <div class="p-3 rounded-xl bg-brand-500/10 text-brand-accent border border-brand-500/20">
-                <i data-lucide="mail" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <span class="text-xs text-slate-400 font-mono uppercase">Direct Email</span>
-                <p class="font-semibold text-white text-sm sm:text-base break-all">dassanchari.1327@gmail.com</p>
-              </div>
-            </div>
-            <button onclick="copyText('dassanchari.1327@gmail.com', this)" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors" title="Copy Email">
-              <i data-lucide="copy" class="w-4 h-4"></i>
-            </button>
+    <!-- Technical Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">TECHNICAL ARSENAL</span>
+            <h2 class="section-title">Skills &amp; Technologies</h2>
+            <p class="section-subtitle">
+              Tools I actively use across machine learning pipelines, statistical analysis, algorithmic engineering, and web deployment.
+            </p>
           </div>
-
-          <div class="cyber-card rounded-2xl p-6 flex items-center justify-between group">
-            <div class="flex items-center gap-4">
-              <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <i data-lucide="phone" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <span class="text-xs text-slate-400 font-mono uppercase">Phone</span>
-                <p class="font-semibold text-white text-sm sm:text-base">+91 95554 01204</p>
-              </div>
-            </div>
-            <button onclick="copyText('+919555401204', this)" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors" title="Copy Phone">
-              <i data-lucide="copy" class="w-4 h-4"></i>
-            </button>
-          </div>
-
-          <div class="cyber-card rounded-2xl p-6 flex items-center gap-4">
-            <div class="p-3 rounded-xl bg-brand-purple/10 text-brand-purple border border-brand-purple/20">
-              <i data-lucide="map-pin" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <span class="text-xs text-slate-400 font-mono uppercase">Location</span>
-              <p class="font-semibold text-white text-sm sm:text-base">Chennai / Lucknow, India</p>
-            </div>
-          </div>
-
-          <div class="pt-2 flex items-center gap-4">
-            <a href="https://github.com/sancharidas1327" target="_blank" class="btn-cyber-outline flex-1 py-3 text-center text-sm flex items-center justify-center gap-2">
-              <i data-lucide="github" class="w-4 h-4"></i> GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/sanchari-das-5b5a10302" target="_blank" class="btn-cyber-outline flex-1 py-3 text-center text-sm flex items-center justify-center gap-2">
-              <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
-            </a>
-          </div>
-
         </div>
 
-        <!-- Right Interactive Form -->
-        <div class="lg:col-span-7">
-          <form id="contact-form" class="cyber-card rounded-3xl p-8 space-y-6">
-            <h3 class="text-2xl font-display font-bold text-white">Send a Message</h3>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div class="space-y-2">
-                <label for="form-name" class="text-xs font-mono uppercase tracking-wider text-slate-400">Your Name</label>
-                <input type="text" id="form-name" required placeholder="John Doe" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-accent transition-colors text-sm font-sans">
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">01</span>
+              <h3>Data Science &amp; ML</h3>
+            </div>
+            <div class="chip-wrap">
+              <span class="chip">Scikit-learn</span>
+              <span class="chip">Pandas</span>
+              <span class="chip">NumPy</span>
+              <span class="chip">XGBoost</span>
+              <span class="chip">SMOTE / imbalanced-learn</span>
+              <span class="chip">EDA</span>
+              <span class="chip">Feature Engineering</span>
+              <span class="chip">Hyperparameter Tuning</span>
+              <span class="chip">ROC-AUC / Recall / F1</span>
+              <span class="chip">Generative AI &amp; LLMs</span>
+              <span class="chip">Prompt Engineering</span>
+              <span class="chip">AI Agents</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">02</span>
+              <h3>Data Visualization &amp; BI</h3>
+            </div>
+            <div class="chip-wrap">
+              <span class="chip">Streamlit</span>
+              <span class="chip">Matplotlib</span>
+              <span class="chip">Seaborn</span>
+              <span class="chip">Recharts</span>
+              <span class="chip">Statistical Dashboards</span>
+              <span class="chip">Model Interpretability</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">03</span>
+              <h3>Programming Languages</h3>
+            </div>
+            <div class="chip-wrap">
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">C++ (C++17)</span>
+              <span class="chip">C</span>
+              <span class="chip">Java</span>
+              <span class="chip">JavaScript (ES6+)</span>
+              <span class="chip">TypeScript</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">04</span>
+              <h3>Web &amp; Backend</h3>
+            </div>
+            <div class="chip-wrap">
+              <span class="chip">React.js</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Express.js</span>
+              <span class="chip">Starlette (Python ASGI)</span>
+              <span class="chip">Flask</span>
+              <span class="chip">RESTful APIs</span>
+              <span class="chip">JWT Authentication</span>
+              <span class="chip">RBAC</span>
+              <span class="chip">HTML5 &amp; CSS3</span>
+              <span class="chip">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="skill-card skill-card-wide">
+            <div class="skill-card-head">
+              <span class="skill-icon">05</span>
+              <h3>Databases, DevOps &amp; Tooling</h3>
+            </div>
+            <div class="chip-wrap">
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">MongoDB Atlas</span>
+              <span class="chip">SQLite</span>
+              <span class="chip">Git &amp; GitHub</span>
+              <span class="chip">Docker</span>
+              <span class="chip">CMake</span>
+              <span class="chip">Jupyter Notebook</span>
+              <span class="chip">Postman</span>
+              <span class="chip">Vercel</span>
+              <span class="chip">Render</span>
+              <span class="chip">CI/CD</span>
+              <span class="chip">AWS / Azure (Basics)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ACADEMICS &amp; CREDENTIALS</span>
+            <h2 class="section-title">Education &amp; Certifications</h2>
+          </div>
+        </div>
+
+        <div class="edu-layout">
+          <div class="edu-card">
+            <div class="edu-badge">Undergraduate Degree</div>
+            <h3>Vellore Institute of Technology (VIT), Chennai</h3>
+            <p class="edu-degree">B.Tech in Computer Science &amp; Engineering (AI &amp; Machine Learning)</p>
+            <p class="edu-meta">2024 – 2028 · Currently in 3rd Year</p>
+            <div class="coursework-box">
+              <span class="mono-label">RELEVANT COURSEWORK</span>
+              <div class="chip-wrap">
+                <span class="chip">Data Structures &amp; Algorithms</span>
+                <span class="chip">DBMS</span>
+                <span class="chip">Artificial Intelligence</span>
+                <span class="chip">Machine Learning</span>
+                <span class="chip">Full-Stack Web Development</span>
               </div>
-              
-              <div class="space-y-2">
-                <label for="form-email" class="text-xs font-mono uppercase tracking-wider text-slate-400">Your Email</label>
-                <input type="email" id="form-email" required placeholder="john@example.com" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-accent transition-colors text-sm font-sans">
+            </div>
+          </div>
+
+          <div class="cert-panel">
+            <h3 class="cert-panel-title">Certifications &amp; Programs</h3>
+            <ul class="cert-list">
+              <li>
+                <div>
+                  <strong>Credit-Linked Program in Computer Science</strong>
+                  <span>Daksh Gurukul, IIT Guwahati (NSDC)</span>
+                </div>
+                <span class="date-pill">2024 – 2025</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Introduction to Prompt Engineering for Generative AI</strong>
+                  <span>LinkedIn Learning</span>
+                </div>
+                <span class="date-pill">June 2025</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Cyber Job Simulation</strong>
+                  <span>Deloitte Australia via Forage</span>
+                </div>
+                <span class="date-pill">June 2025</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Software Engineering Job Simulation</strong>
+                  <span>Electronic Arts (EA) via Forage</span>
+                </div>
+                <span class="date-pill">June 2025</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="eyebrow">GET IN TOUCH</span>
+            <h2 class="section-title">Let's talk about Summer 2027 internships &amp; collaborations.</h2>
+            <p class="section-subtitle">
+              Whether you're hiring for AI/ML, Data Analytics, or Software Engineering internships, or want to discuss research and projects, my inbox is open.
+            </p>
+
+            <div class="contact-links">
+              <div class="contact-row">
+                <div>
+                  <span class="mono-label">EMAIL</span>
+                  <a href="mailto:dassanchari.1327@gmail.com" class="contact-val">dassanchari.1327@gmail.com</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="dassanchari.1327@gmail.com">Copy</button>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <span class="mono-label">PHONE</span>
+                  <a href="tel:+919555401204" class="contact-val">+91 95554 01204</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="+91 95554 01204">Copy</button>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <span class="mono-label">LOCATION</span>
+                  <span class="contact-val">Chennai, India</span>
+                </div>
               </div>
             </div>
 
-            <div class="space-y-2">
-              <label for="form-subject" class="text-xs font-mono uppercase tracking-wider text-slate-400">Subject</label>
-              <input type="text" id="form-subject" required placeholder="Opportunity / Collaboration" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-accent transition-colors text-sm font-sans">
+            <div class="contact-downloads">
+              <a href="Sanchari_Das_Resume_2027.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download Resume (PDF)</a>
+              <a href="Sanchari_Das_Resume_2027.docx" download class="btn btn-secondary btn-sm">Download Resume (Word)</a>
             </div>
+          </div>
 
-            <div class="space-y-2">
-              <label for="form-message" class="text-xs font-mono uppercase tracking-wider text-slate-400">Message</label>
-              <textarea id="form-message" rows="4" required placeholder="Hi Sanchari, I saw your portfolio and would love to connect..." class="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-brand-accent transition-colors text-sm font-sans"></textarea>
+          <form class="contact-form" id="contactForm" novalidate>
+            <h3>Send a Quick Message</h3>
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input id="senderName" name="name" type="text" placeholder="Jane Doe" required />
             </div>
-
-            <button type="submit" id="submit-btn" class="btn-cyber-primary w-full py-4 text-sm flex items-center justify-center gap-2">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span>Send Message</span>
+            <div class="form-group">
+              <label for="senderEmail">Your Email</label>
+              <input id="senderEmail" name="email" type="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="senderSubject">Subject</label>
+              <input id="senderSubject" name="subject" type="text" placeholder="Summer 2027 Internship Opportunity" required />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Hi Sanchari, I saw your portfolio and..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">
+              Compose Email
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
+            <p class="form-note" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
-
       </div>
-    </div>
-  </section>
-
-  <!-- Interactive Project Specs Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 cyber-modal-overlay">
-    <div class="cyber-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 relative border-brand-500/40 shadow-2xl">
-      
-      <button id="close-modal-btn" class="absolute top-6 right-6 p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-
-      <div class="space-y-2">
-        <span id="modal-category" class="px-3 py-1 text-xs rounded-full bg-brand-500/15 text-brand-accent font-mono font-semibold border border-brand-500/30">Category</span>
-        <h3 id="modal-title" class="text-2xl font-display font-bold text-white pt-2">Project Title</h3>
-      </div>
-
-      <div class="space-y-4">
-        <div>
-          <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Overview</h4>
-          <p id="modal-overview" class="text-slate-300 text-sm leading-relaxed">Overview text...</p>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Technologies Used</h4>
-          <div id="modal-stack" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Key Highlights & Features</h4>
-          <ul id="modal-features" class="space-y-2"></ul>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-        <span class="text-slate-400 flex items-center gap-1.5">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Status: <span id="modal-status" class="text-white">Active</span>
-        </span>
-        <a id="modal-github" href="#" target="_blank" class="btn-cyber-outline px-4 py-2 flex items-center gap-1.5 text-xs">
-          <i data-lucide="github" class="w-4 h-4"></i> Repository
-        </a>
-      </div>
-
-    </div>
-  </div>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="py-12 border-t border-slate-800/80 bg-slate-950 text-slate-500 text-xs font-mono z-10 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold text-xs">
-          SD
-        </div>
-        <span>© 2026 Sanchari Das. Built with HTML5, Tailwind CSS & JS.</span>
-      </div>
-      <div class="flex items-center space-x-6">
-        <a href="#hero" class="hover:text-slate-300 transition-colors">Back to Top ↑</a>
-        <a href="https://github.com/sancharidas1327/sanchari_portfolio" target="_blank" class="hover:text-slate-300 transition-colors flex items-center gap-1">
-          <i data-lucide="code" class="w-3.5 h-3.5"></i> Repository
-        </a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Sanchari Das · Built with semantic HTML, modern CSS &amp; vanilla JS.</p>
+      <div class="footer-links">
+        <a href="https://github.com/sancharidas1327" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sanchari-das-5b5a10302" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="Sanchari_Das_Resume_2027.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Main JavaScript File -->
+  <!-- Project Case-Study Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modalCategory"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <script src="script.js"></script>
-  <script>
-    lucide.createIcons();
-  </script>
 </body>
 </html>
